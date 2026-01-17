@@ -1,0 +1,162 @@
+# -------------------------
+# Core Python
+# -------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Packaging / build
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Logs / installers / coverage
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+cython_debug/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Virtual envs
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project managers (optional)
+.pdm.toml
+.pdm-python
+.pdm-build/
+__pypackages__/
+
+# Sphinx / MkDocs
+docs/_build/
+site/
+
+# Editors / IDE
+# Uncomment to ignore PyCharm project folder:
+# .idea/
+.vscode/
+
+# OS / misc
+.DS_Store
+Thumbs.db
+.pypirc
+
+# -------------------------
+# Project-specific ignores
+# -------------------------
+
+# Airflow: local state & logs (keep DAGs and scripts tracked)
+airflow_data/
+airflow/logs/
+logs/
+
+# Spark local metastore (if created during local runs)
+metastore_db/
+derby.log
+
+# Data marts & artifacts (generated)
+datamart/
+# If you only want to ignore gold outputs, use:
+# datamart/gold/
+# datamart/pretrain_gold/
+# datamart/bronze/
+# datamart/silver/
+
+# Model bank (trained models, production symlink/copies)
+model_bank/
+
+# MLflow (if you ever run it locally outside Docker)
+mlruns/
+mlflow.db
+# If you mount a service folder as in docker-compose:
+mlflow_srv/mlruns/
+mlflow_srv/mlflow.db
+
+# Raw/bulky inputs kept outside Git
+data/
+scripts/data/
+scripts/datamart/
+
+# Common large file types produced by ETL/ML
+*.parquet
+*.feather
+*.orc
+*.avro
+*.arrow
+*.pq
+
+# Model and cache artifacts
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.bin
+*.h5
+*.ckpt
+checkpoints/
+.cache_dir/
+__cache__/
+
+# Compressed / reports / misc large
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.pdf
+
+# Web assets compiled caches (if any front-end bits exist)
+node_modules/
+*.map
+
+# Trash
+*.Trash*

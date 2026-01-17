@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop
+    container_name: juice-shop
+    hostname: juice-shop
+    restart: unless-stopped
+    ports:
+      - "3000:3000"          # optional: for browser access from host
+    networks:
+      appnet:
+        aliases:
+          - juice-shop
+
+  jupyterlab:
+    build:
+      context: .
+      dockerfile: Dockerfile.jupyterlab
+    container_name: jupyterlab
+    hostname: jupyterlab
+    volumes:
+      - ./workspace:/workspace
+    working_dir: /workspace
+    environment:
+      JUPYTER_TOKEN: "1234"
+      PYTHONPATH: /workspace
+    ports:
+      - "8888:8888"
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
